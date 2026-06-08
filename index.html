@@ -281,6 +281,69 @@
         @media (max-width: 600px) {
             .dash-overview-row { grid-template-columns: 1fr; }
         }
+
+        /* ── Research question ───────────────────────────────────────────────── */
+        .rq-callout {
+            padding: 2.2rem 2.6rem;
+            border-left: 4px solid var(--blue-500);
+            margin-bottom: 0;
+        }
+        .rq-callout__label {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--blue-400); margin-bottom: 0.65rem;
+        }
+        .rq-callout__text {
+            font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+            font-weight: 700; color: var(--blue-900); line-height: 1.35; letter-spacing: -0.3px;
+        }
+
+        /* ── Methodology ─────────────────────────────────────────────────────── */
+        .method-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .method-card { padding: 2rem 2.2rem 1.8rem; }
+        .method-card__platform {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 2.5px;
+            text-transform: uppercase; color: var(--blue-400); margin-bottom: 0.45rem;
+        }
+        .method-card__api {
+            font-size: 1rem; font-weight: 700; color: var(--blue-900); margin-bottom: 0.85rem;
+        }
+        .method-card__body {
+            font-size: 0.88rem; color: var(--ink-400); line-height: 1.65; margin-bottom: 1.1rem;
+        }
+        .method-card__detail {
+            font-size: 0.78rem; font-weight: 600; color: var(--blue-600);
+            padding: 0.3rem 0.8rem; background: rgba(33,150,243,0.07);
+            border-radius: 100px; display: inline-block;
+        }
+        @media (max-width: 720px) { .method-grid { grid-template-columns: 1fr; } }
+
+        /* ── Takeaways ───────────────────────────────────────────────────────── */
+        .takeaway-banner {
+            padding: 1.8rem 2.2rem; display: flex; align-items: center;
+            justify-content: space-between; gap: 1.5rem; flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .takeaway-banner p { font-size: 0.97rem; color: var(--ink-400); line-height: 1.6; max-width: 580px; margin: 0; }
+        .takeaway-banner strong { color: var(--blue-800); }
+        .takeaway-cta {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.65rem 1.5rem; border-radius: 100px;
+            background: linear-gradient(135deg, var(--blue-700), var(--blue-500));
+            color: #fff; font-size: 0.85rem; font-weight: 700;
+            text-decoration: none; flex-shrink: 0; cursor: pointer;
+            box-shadow: 0 4px 16px rgba(25,118,210,0.28);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .takeaway-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(25,118,210,0.38); }
+        .takeaway-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .takeaway-card { padding: 1.8rem 1.8rem 1.6rem; }
+        .takeaway-card__num {
+            font-size: 0.68rem; font-weight: 700; letter-spacing: 2px;
+            text-transform: uppercase; color: var(--blue-400); margin-bottom: 0.5rem;
+        }
+        .takeaway-card__title { font-size: 0.95rem; font-weight: 700; color: var(--blue-900); margin-bottom: 0.5rem; }
+        .takeaway-card__text { font-size: 0.85rem; color: var(--ink-400); line-height: 1.65; }
+        @media (max-width: 900px) { .takeaway-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body class="on-home">
@@ -302,9 +365,10 @@
                 AI Health Dashboard
             </div>
             <div class="nav__links">
-                <a href="#overview"    class="nav__link nav__link--home-only" onclick="scrollToSection('overview')">Overview</a>
-                <a href="#why-matters" class="nav__link nav__link--home-only" onclick="scrollToSection('why-matters')">Why It Matters</a>
-                <a href="#policy"      class="nav__link nav__link--home-only" onclick="scrollToSection('policy')">Policy</a>
+                <a href="#research-question" class="nav__link nav__link--home-only" onclick="scrollToSection('research-question')">Research</a>
+                <a href="#methodology"      class="nav__link nav__link--home-only" onclick="scrollToSection('methodology')">Methods</a>
+                <a href="#takeaways"        class="nav__link nav__link--home-only" onclick="scrollToSection('takeaways')">Findings</a>
+                <a href="#policy"           class="nav__link nav__link--home-only" onclick="scrollToSection('policy')">Policy</a>
                 <a href="#home"        class="nav__link nav__link--away-only" id="nav-home">Home</a>
                 <a href="#dashboard"   class="nav__link" id="nav-dashboard">Dashboard</a>
                 <a href="#compare"     class="nav__link" id="nav-compare">US vs Baidu</a>
@@ -349,6 +413,18 @@
                 </div>
             </section>
 
+            <!-- Research Question -->
+            <section class="section" id="research-question">
+                <div class="section__inner">
+                    <div class="section__label">Central Question</div>
+                    <h2 class="section__heading">Research Question</h2>
+                    <div class="glass-card rq-callout">
+                        <div class="rq-callout__label">This study asks</div>
+                        <p class="rq-callout__text">How do AI Overviews differ across countries and platforms?</p>
+                    </div>
+                </div>
+            </section>
+
             <!-- Project Overview -->
             <section class="section" id="overview">
                 <div class="section__inner">
@@ -377,6 +453,28 @@
                 </div>
             </section>
 
+            <!-- Methodology -->
+            <section class="section section--tinted" id="methodology">
+                <div class="section__inner">
+                    <div class="section__label">Data Collection</div>
+                    <h2 class="section__heading">Methodology</h2>
+                    <div class="method-grid">
+                        <div class="glass-card method-card">
+                            <div class="method-card__platform">Google</div>
+                            <div class="method-card__api">SerpAPI &middot; Google Search API</div>
+                            <p class="method-card__body">120 health queries were submitted per country — United States, United Kingdom, Australia, and India — via SerpAPI's Google Search API. Each response captured the full AI Overview text, inline cited sources, all references, and People Also Ask questions.</p>
+                            <span class="method-card__detail">478 total queries &nbsp;&middot;&nbsp; 4 countries</span>
+                        </div>
+                        <div class="glass-card method-card">
+                            <div class="method-card__platform">Baidu</div>
+                            <div class="method-card__api">SerpAPI &middot; Baidu Search API</div>
+                            <p class="method-card__body">The same 120 queries were submitted to Baidu in both English and Chinese translations via SerpAPI's Baidu API, capturing Baidu's AI-equivalent overview responses and all referenced sources for direct comparison with Google.</p>
+                            <span class="method-card__detail">120 queries &nbsp;&middot;&nbsp; China</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- Why It Matters -->
             <section class="section section--tinted" id="why-matters">
                 <div class="section__inner">
@@ -394,6 +492,35 @@
                         <div class="glass-card matter-card">
                             <div class="matter-card__tag">03</div>
                             <p class="matter-card__text">People don't look at sources below the AI Overview</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Takeaways -->
+            <section class="section" id="takeaways">
+                <div class="section__inner">
+                    <div class="section__label">Main Findings</div>
+                    <h2 class="section__heading">Key Takeaways</h2>
+                    <div class="glass-card takeaway-banner">
+                        <p>The <strong>interactive dashboard</strong> is the core output of this research — explore AI Overview rates, cited sources, and platform differences across countries and health topics.</p>
+                        <a class="takeaway-cta" onclick="showPage('dashboard')">Open Dashboard &rarr;</a>
+                    </div>
+                    <div class="takeaway-grid">
+                        <div class="glass-card takeaway-card">
+                            <div class="takeaway-card__num">01</div>
+                            <div class="takeaway-card__title">Differences Across Countries</div>
+                            <p class="takeaway-card__text">AI Overview return rates and the sources cited vary between the US, UK, Australia, and India — including how heavily each country's own health institutions are represented in responses.</p>
+                        </div>
+                        <div class="glass-card takeaway-card">
+                            <div class="takeaway-card__num">02</div>
+                            <div class="takeaway-card__title">Differences Across Health Topics</div>
+                            <p class="takeaway-card__text">Common conditions receive AI overviews at significantly higher rates than legally variable or TCM topics. Suppression patterns differ by country and reflect each platform's editorial priorities.</p>
+                        </div>
+                        <div class="glass-card takeaway-card">
+                            <div class="takeaway-card__num">03</div>
+                            <div class="takeaway-card__title">Differences Across Platforms</div>
+                            <p class="takeaway-card__text">Google and Baidu diverge sharply on TCM and politically sensitive topics. Baidu surfaces TCM content at far higher rates, while suppressing legally variable health content more aggressively than Google.</p>
                         </div>
                     </div>
                 </div>
